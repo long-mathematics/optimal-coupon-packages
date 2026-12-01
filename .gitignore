@@ -6,3 +6,10 @@ paper/*.fls
 paper/*.log
 paper/*.out
 paper/*.synctex.gz
+
+notes/*.aux
+notes/*.fdb_latexmk
+notes/*.fls
+notes/*.log
+notes/*.out
+notes/*.synctex.gz
