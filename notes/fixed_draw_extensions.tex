@@ -1,0 +1,96 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=1in,right=1in,top=0.83in,bottom=0.88in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Fixed-draw extensions for optimal coupon packages}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\TV}{\mathrm{TV}}
+\title{Fixed-draw extensions for optimal coupon packages}
+\author{Research note accompanying \emph{Optimal coupon packages}}
+\date{December 1, 2026}
+\begin{document}
+\maketitle
+\noindent
+Let $n=qs$ with integers $q\ge2$, $s\ge1$. A package is a subset of the $n$ coupons with at most $s$ elements. The collector keeps all its elements. A partition law chooses uniformly among $q$ disjoint $s$-sets. For one copy of each coupon, Zderzhikov and Shabanov \cite[Theorem~5.1]{ZS} prove optimality at every fixed draw count for independent draws of size $s$. We give three consequences and extensions. The first changes the sampling protocol, the second quantifies the loss near an optimal law, and the third treats repeated collection at specified horizons or on restricted supports. This note is separate from the December 1 revision of \cite{Long}.
+\section{Finite inventories and sampling without replacement}
+Assign a package to each of $N\ge1$ distinguishable tickets. For $0\le d\le N$ sample a uniform $d$-subset of the tickets. Write $N=aq+b$ with $0\le b<q$. Let $m_1,\ldots,m_q$ be $a+1$ for $b$ entries and $a$ for the rest.
+\begin{theorem}\label{thm:inventory}
+For every inventory, the probability that the selected packages cover all $n$ coupons is at most
+\[
+ B_N(d)=\binom Nd^{-1}[x^d]\prod_{j=1}^q\big((1+x)^{m_j}-1\big).
+\]
+One inventory attains this bound for every $d$: assign $m_j$ tickets the $j$th block of a fixed partition. More generally, suppose the distribution of the set of distinct ticket identities visited by a given horizon is invariant under all relabelings of the tickets. If $D$ is its cardinality, the sharp bound is $\mathbb E B_N(D)$ for a sampling protocol fixed independently of the inventory assignment.
+\end{theorem}
+\begin{proof}
+Enlarging every package to an $s$-set preserves every previous cover. For exact size, apply the finite-ticket injection of \cite[Section~5.1.2 and Lemma~5.2]{ZS} with ticket multiplicities from the given inventory. Its target bag has $q$ colors with counts $M_1,\ldots,M_q$ summing to $N$. For each covering ordered input $z$, its image is obtained by applying one bijection $\pi_z$ of the ticket identities to every position. Recovery from the output is unique. Thus the injection restricts to sequences of $d$ \emph{distinct} tickets, and every image contains all colors. Dividing the counts by $d!$ bounds the number of covering subsets by $[x^d]\prod_j((1+x)^{M_j}-1)$. For $d<q$ both counts vanish.
+
+If two class sizes are $A\ge B+2$, transferring one ticket from the larger to the smaller increases their product of factors coefficientwise. The new product minus the old equals
+\[
+ x\big((1+x)^{A-1}-(1+x)^B\big).
+\]
+All the remaining factors have nonnegative coefficients. Repeated transfers yield the balanced counts and the announced bound. The partition inventory covers precisely when every color appears. Conditional on $D=d$, invariance makes the selected set uniform among the $d$-subsets, so averaging proves the last assertion. This balancing step is the finite single-color result of Shabanov discussed in \cite[Section~1.1]{ZS}. The additional step is the restriction of their package injection to distinct tickets.
+\end{proof}
+
+\section{Stability at a fixed horizon}
+Fix $k\ge q$, let $F_k(\mu)$ be the one-copy completion probability by draw $k$ for iid packages, and let $F_*$ be its value for a uniform partition. For a partition $P=(B_1,\ldots,B_q)$ set
+\[
+ \eta_P=1-\sum_i\mu(B_i),\qquad
+ L_P=\eta_P+\sum_i(\mu(B_i)-1/q)^2,\qquad L=\min_P L_P .
+\]
+\begin{theorem}\label{thm:stability}
+There are $0<c\le C<\infty$, depending only on $n,s,k$, such that for every law on packages of size at most $s$,
+\[
+ c L\ \le\ F_*-F_k(\mu)\ \le\ C L .
+\]
+Near the uniform law of a fixed partition $P$, mass outside $P$ has a first-order cost, and imbalance within $P$ has a second-order cost. In particular, a deficit of at most $\varepsilon$ puts the law within $O_{n,s,k}(\sqrt\varepsilon)$ in total variation of a uniform partition. The exponent $1/2$ is sharp.
+\end{theorem}
+\begin{proof}
+Write $f_j(w)$ for the probability that $j$ independent draws from a probability vector $w$ hit all $q$ labels, and set $u=(1/q,\ldots,1/q)$. Let $\eta=\eta_P<1$, $w_i=\mu(B_i)/(1-\eta)$ and $v=w-u$. An outside package cannot contain an entire block: it has size at most $s$ and differs from every block. Thus with exactly one outside draw, completion requires all blocks to appear among the other $k-1$ draws. Conditioning gives, uniformly in the outside law,
+\[
+ F_k(\mu)=(1-\eta)^k f_k(w)+k\eta(1-\eta)^{k-1} f_{k-1}(w)+R,
+ \quad 0\le R\le\binom{k}{2}\eta^2 .
+\]
+Symmetry makes the first derivative of $f_k$ vanish on the simplex tangent at $u$. To evaluate the Hessian, extend $f_k$ as its homogeneous sequence polynomial. A diagonal entry fixes the first two labels equal, and an off-diagonal entry fixes two different labels, in both cases with factor $k(k-1)$. The off-diagonal entry exceeds the diagonal by $k(k-1)h$, where $h$ is the probability in $k-2$ uniform draws that label 2 is absent and every label $3,\ldots,q$ is present. Indeed these are precisely the additional successful suffixes when the second fixed label changes from 1 to 2. The quantity $h$ is positive for $k\ge q$, including $k=q=2$. Since $\sum_i v_i=0$,
+\[
+ F_*-F_k(\mu)=\alpha\eta+\beta\|v\|_2^2+
+ O_{q,k}\big(\eta^2+\eta\|v\|_2+\|v\|_2^3\big),
+\]
+where $\alpha=k(f_k(u)-f_{k-1}(u))>0$ and $\beta=k(k-1)h/2>0$. The strict increment is the positive probability of first hitting the last missing block on draw $k$. The remainder is $o(\eta+\|v\|_2^2)$, uniformly in the outside law. Also $L_P=\eta+(1-\eta)^2\|v\|_2^2+\eta^2/q$.
+
+For the global step we identify the zeros. Deterministically enlarge every package to size $s$. Equality in the enlarged comparison forces a uniform partition by \cite[Theorem~5.1]{ZS}. If a smaller supported package $A$ enlarges to $B_i$, take it first, then take each other enlarged block at least once and only those blocks through draw $k$. This event has positive probability. The original collection misses an element of $B_i\setminus A$, while the enlarged collection succeeds. Hence equality in the original bound requires a uniform partition. There are finitely many such laws. Near each, $L=L_P$ by continuity and separation. On the compact complement of these neighborhoods the positive continuous deficit and $L$ have a ratio bounded above and below.
+
+For the minimizing partition, total variation is at most $(\eta_P+\sqrt{q}\,(\sum_i(\mu(B_i)-1/q)^2)^{1/2})/2$. Tilting two block weights by opposite amounts gives linear total variation and quadratic deficit. Mixing in an empty package gives linear deficit in the outside mass. These examples realize both local orders.
+\end{proof}
+
+\section{More than one copy at fixed draw counts}
+Let $T_r$ be the number of iid draws needed for every coupon to appear at least $r$ times, with one credit per coupon per draw.
+\begin{proposition}\label{prop:quota}
+For every $r\ge1$, every package law satisfies
+\[
+ \PP(T_r\le qr)\le \frac{(qr)!}{(r!)^q q^{qr}} .
+\]
+The uniform partition attains the bound. Moreover, if there exist $q$ distinguished coupons such that every supported package contains at most one of them, the uniform partition maximizes $\PP(T_r\le k)$ against this law for \emph{every} $k$.
+\end{proposition}
+\begin{proof}
+Completion needs at least $qr$ draws by capacity. With Poisson arrivals of mean $t$, Theorem~4.2 of \cite{Long} bounds its probability by
+$[\PP\{\operatorname{Pois}(t/q)\ge r\}]^q$. Divide by $t^{qr}$ and send $t$ to zero. On the left the limit is $\PP(T_r\le qr)/(qr)!$, by Poisson mixing. On the right it is $1/((r!)^q q^{qr})$. At the partition law each block must appear exactly $r$ times at that horizon, so the multinomial count attains the bound.
+
+For the second assertion, project each draw to its distinguished coupon, or to a blank if none is present. Fill blanks with a fixed label. Any original completion forces all $q$ resulting labels to have count at least $r$. It suffices to maximize that event for iid single-label draws. Average the probabilities of any two labels while holding their sum fixed. Conditional on their pooled count $h$ and on the other labels, their contribution when $h\ge2r$ and the other quotas are met is $\PP(r\le X\le h-r)$, $X\sim\operatorname{Bin}(h,p)$. Here $p$ is the relative weight within the pair. The derivative is
+\[
+ h\big[\PP(\operatorname{Bin}(h-1,p)=r-1)
+       -\PP(\operatorname{Bin}(h-1,p)=h-r)\big].
+\]
+The two binomial coefficients are equal, so the derivative is nonnegative for $p\le1/2$ and nonpositive thereafter. Empty or insufficient pairs contribute zero. Success probability therefore increases weakly under each averaging. Repeatedly averaging a largest and a smallest weight converges to $u$: each step reduces squared distance from $u$ by half the square of their difference. Continuity gives the comparison, and iid uniform single labels describe the partition's block counts.
+\end{proof}
+
+The support condition applies to families containing overlapping packages, for example the edges of a bipartite graph on two parts of size $q$, with $s=2$. An unrestricted fixed-draw comparison for $r\ge2$ and $k>qr$ remains beyond these arguments. The coefficient calculation uses only the first feasible horizon. The general ticket injection certifies one occurrence of each color and does not certify $r$ occurrences.
+
+\begin{thebibliography}{9}\small
+\bibitem{ZS} N. I. Zderzhikov and D. A. Shabanov, \emph{Extremal distributions for $(a:b)$-cuts in hypergraphs and the coupon collector's problem with group drawings}, \href{https://arxiv.org/abs/2611.38970v1}{arXiv:2611.38970v1}, November 28, 2026. See Section~1.1 and Theorem~5.1.
+\bibitem{Long} C. D. Long, \emph{Optimal coupon packages and stochastic improvement of uniform group drawings}, \href{https://hexagonmath.org/2611.00814v1}{Hexagon 2611.00814v1}, November 21, 2026. See Theorem~4.2. Revision submitted December 1, 2026.
+\end{thebibliography}
+\end{document}

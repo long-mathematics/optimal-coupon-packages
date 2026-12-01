@@ -44,6 +44,12 @@ gives an alternative proof and a strict stochastic strengthening.
 
 The [November 21 Hexagon version](https://hexagonmath.org/2611.00814v1) posed the one-copy fixed-draw partition comparison as Conjecture 8.1. On November 28, Zderzhikov and Shabanov proved it for every draw count and packages of size exactly `s`. Section 8 extends their comparison to packages of size at most `s` by enlarging each draw. The repeated-collection theorem in Section 4 concerns Poissonized time and mean completion time. [Theorem 5.1 of Zderzhikov and Shabanov](https://arxiv.org/html/2611.38970v1#S5.Thmtheorem1)
 
+Hexagon received the December 1 revision as `2611.00814v2`. The version identifies the revised manuscript and its source commit. [Hexagon version history](https://hexagonmath.org/2611.00814#history) · [Revision source](https://github.com/long-mathematics/optimal-coupon-packages/tree/89e00019d9f21f1b3c0abc839b2b6e6fb452b597)
+
+## Follow-up research
+
+The December 1 [research note](notes/fixed_draw_extensions.pdf) gives a sharp fixed-draw bound for finite inventories sampled without replacement, a quantitative stability theorem for the iid optimizer, and repeated-quota comparisons at the first feasible draw count or for supports with a set of distinguished coupons. The general repeated-quota, fixed-draw comparison beyond the first feasible count remains unresolved here. The note is separate from the Hexagon v2 manuscript. [Proof source](notes/fixed_draw_extensions.tex) · [Exact checks](scripts/verify_fixed_draw_extensions.py)
+
 ## Reproduce
 
 The verification scripts require Python 3.10 or newer and only its standard
@@ -55,7 +61,7 @@ make verify
 make pdf
 ```
 
-The three scripts independently check the perturbation identities,
+The manuscript scripts independently check the perturbation identities,
 preserved marginals, geometric tails, Hessian actions, Poissonized bounds,
 and repeated-collection expectations. Recorded outputs are in `audit/`.
 GitHub Actions repeats verification and PDF compilation on pushes and pull
