@@ -12,7 +12,6 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
-\newtheorem{conjecture}[theorem]{Conjecture}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 \newtheorem{example}[theorem]{Example}
@@ -31,7 +30,7 @@
 
 \title{Optimal coupon packages and stochastic improvement of uniform group drawings}
 \author{Christopher D. Long}
-\date{November 17, 2026\\[3pt]\small Research draft, audited revision}
+\date{December 1, 2026\\[3pt]\small Revised from the November 21 Hexagon version}
 
 \begin{document}
 \maketitle
@@ -39,7 +38,7 @@
 \begin{abstract}
 A collector repeatedly draws independent packages of at most $s$ coupons from a universe of $n$ coupons. When $s\mid n$, we prove that the uniform law on the blocks of an $s$-set partition uniquely minimizes the expected completion time, resolving the Fang--Chang optimal-package conjecture. The partition law is stochastically optimal in Poissonized time, also for every common collection multiplicity. The proof combines independent package clocks, Finner's inequality, and strict concavity; an incidence-class tail argument characterizes equality. The same bound proves the lower-bound conjecture of Grunbaum and Yaakobi without their regularity assumptions. A separate elementary discrete-time bound identifies the unique optimal complementary-partition laws whenever $s<n$ and $n-s\mid n$.
 
-For fixed-size packages, a four-coupon perturbation preserves singleton marginals and strictly increases the completion probability at every feasible draw count. This gives an alternative proof and a stochastic strengthening of Schilling's conjecture, previously proved in expectation by Berend and Sher. More generally, perturbations formed from $d$ disjoint pairs preserve all inclusion probabilities below order $d$ and are strictly stochastically monotone in their absolute amplitude, with the direction determined by the parity of $d$. Their inclusion--exclusion coefficients count covering families. Combined with the Johnson-scheme decomposition, this yields the complete alternating signature of the expectation Hessian at the uniform law. The general fixed-draw partition comparison is left as a conjecture; its first feasible draw count follows from the Poissonized bound.
+For fixed-size packages, a four-coupon perturbation preserves singleton marginals and strictly increases the completion probability at every feasible draw count. This gives an alternative proof and a stochastic strengthening of Schilling's conjecture, previously proved in expectation by Berend and Sher. More generally, perturbations formed from $d$ disjoint pairs preserve all inclusion probabilities below order $d$ and are strictly stochastically monotone in their absolute amplitude, with the direction determined by the parity of $d$. Their inclusion--exclusion coefficients count covering families. Combined with the Johnson-scheme decomposition, this yields the complete alternating signature of the expectation Hessian at the uniform law. Zderzhikov and Shabanov subsequently proved the one-copy fixed-draw partition comparison posed in the first version. We give the short deduction for packages of size at most $s$.
 \end{abstract}
 
 \section{Introduction and principal results}
@@ -55,7 +54,7 @@ Write $H_q=\sum_{j=1}^q j^{-1}$ for an integer $q\geq1$. If $n=qs$, a \emph{part
  \E T_{\D_{n,s}}=qH_q.
 \end{equation}
 
-Fang and Chang proved both fixed-draw stochastic optimality and uniqueness of the mean minimizer when $n=2s$, and proposed the partition optimum for general $s\mid n$ \cite[Theorem~2 and Corollary~3]{FangChang}. The general divisible case is still stated as conjectural in the introduction of Berend and Sher \cite{BerendSher}. The first result below establishes it. Here $\tau_\mu$ denotes completion time when packages arrive at the points of an independent rate-one Poisson process.
+Fang and Chang proved both fixed-draw stochastic optimality and uniqueness of the mean minimizer when $n=2s$, and proposed the partition optimum for general $s\mid n$ \cite[Theorem~2 and Corollary~3]{FangChang}. The general divisible case was stated as conjectural in the introduction of Berend and Sher \cite{BerendSher}. The first result below establishes it. Here $\tau_\mu$ denotes completion time when packages arrive at the points of an independent rate-one Poisson process.
 
 There is an attribution discrepancy worth recording. Grunbaum and Yaakobi \cite[Remark~2]{GrunbaumYaakobi} refer to the divisible-case lower bound as a general result, citing Berend and Sher; the cited work instead describes general decomposition optimality as a conjecture. Our proof is independent of that attribution. Appendix~\ref{app:cover} separately rules out a stronger minimum-cover comparison.
 
@@ -73,7 +72,7 @@ Equality in \eqref{eq:main-mean} holds if and only if $\mu$ is a partition law. 
 $\tau_{\D_{n,s}}\st\tau_\mu$.
 \end{theorem}
 
-This is a statement about Poissonized stochastic order and about the unpoissonized expectation. A fixed-draw stochastic comparison between an arbitrary law and the partition law does not follow merely by removing the Poissonization. We maintain this distinction throughout.
+This is a statement about Poissonized stochastic order and about the unpoissonized expectation. A fixed-draw stochastic comparison between an arbitrary law and the partition law does not follow merely by removing the Poissonization. After the November 21 Hexagon version of this paper, Zderzhikov and Shabanov proved the one-copy fixed-draw comparison for exact-size packages \cite[Theorem~5.1]{ZderzhikovShabanov}. Section~\ref{sec:scope} applies their theorem to packages of size at most $s$.
 
 A second problem concerns the uniform law $\U_{n,s}$ on all $N=\binom ns$ sets of size $s$. Schilling proved its optimality when $s=n-1$ and conjectured its failure to minimize the mean in every case $2\leq s\leq n-2$ \cite{Schilling}. Berend and Sher proved this conjecture by constructing nonuniform competitors with smaller means \cite{BerendSher}. Their preprint first appeared in September 2025; the journal article was published online on May 27, 2026. Our next theorem supplies a different proof and strengthens the comparison to discrete-time stochastic order.
 
@@ -769,11 +768,13 @@ For a fixed feasible $m$ and any nonzero $v\in V_{\rm even}$,
 \]
 for sufficiently small nonzero $\varepsilon$. The permitted size can depend on $m$ and $v$. This local statement does not by itself supply one amplitude valid for all draw counts, or finite-amplitude stochastic monotonicity along arbitrary sums of even-degree directions. Corollary~\ref{cor:ray} supplies that stronger conclusion only along the explicit paired rays.
 
-\section{Scope and the remaining fixed-draw question}\label{sec:scope}
+\section{The fixed-draw partition comparison and scope}\label{sec:scope}
 
 The divisible mean optimum, its uniqueness, its common-multiplicity extension, and the complementary-divisible discrete optimum are established for fixed iid package laws. Adaptation or history-dependent choice of packages is outside this model. Poissonized order also gives the transform and rising-factorial comparisons of Corollary~\ref{cor:transforms}, not a variance-minimization statement.
 
-\begin{conjecture}[Fixed-draw partition comparison]\label{conj:fixed-draw}
+Version 1 of this paper (Hexagon, November 21, 2026) stated the following comparison as Conjecture~8.1. Zderzhikov and Shabanov's November 28 preprint establishes the exact-size case. Their Theorems~4.1 and~4.3 also characterize the complementary-partition optima discussed in Section~\ref{sec:discrete}.
+
+\begin{corollary}[Fixed-draw comparison from Zderzhikov and Shabanov]\label{cor:fixed-draw}
 Let $n=qs$ with $q,s\geq1$ integers. For every iid law on sets of size at most $s$ and every integer $m\geq0$,
 \begin{equation}\label{eq:fixed-conjecture}
  \Pp(T_\mu\leq m)
@@ -781,11 +782,15 @@ Let $n=qs$ with $q,s\geq1$ integers. For every iid law on sets of size at most $
  =\frac{q!\,\genfrac{\{}{\}}{0pt}{}{m}{q}}{q^m},
 \end{equation}
 where $\genfrac{\{}{\}}{0pt}{}{m}{q}$ is a Stirling number of the second kind.
-\end{conjecture}
+\end{corollary}
 
-The displayed right side counts surjections from $m$ draws to the $q$ blocks. The case $q=1$ is immediate. The case $q=2$ was proved by Fang and Chang \cite[Theorem~2]{FangChang} and is recovered in Corollary~\ref{cor:complement}. Proposition~\ref{prop:first-draw} proves the first feasible draw count $m=q$ for all $q$; earlier counts are zero. The general comparison for $q\geq3$ and $m>q$ is not proved here. In particular, the earliest-coefficient argument must not be applied to later coefficients of the Poissonized CDF.
+\begin{proof}
+For $q=1$ the partition package contains every coupon and the comparison is immediate. For $q\geq2$, fix for each possible package $A$ a deterministic $s$-set $h(A)\supseteq A$. The enlarged draws $h(S_j)$ are iid. On each sample path their union contains the original union at every draw count. Apply \cite[Theorem~5.1]{ZderzhikovShabanov} to their exact-size law. The partition completes precisely when all $q$ blocks have appeared, giving the displayed surjection count, including zero for $m<q$.
+\end{proof}
 
-For nondivisible $n/s$, Theorem~\ref{thm:universal} gives a strict $q\hreal(q)$ bound, but does not by itself identify the optimizer. The additional bound $1+q$ does identify it when $n-s\mid n$. The remaining nondivisible cases are not classified. Replacing either bound by $\lceil q\rceil H_{\lceil q\rceil}$ is false, as Appendix~\ref{app:cover} shows.
+Fang and Chang proved the case $q=2$ \cite[Theorem~2]{FangChang}. Proposition~\ref{prop:first-draw} gives a separate proof for $m=q$ from the leading Poissonized coefficient. For one copy, averaging the fixed-draw comparison over a Poisson count gives the divisible-case Poissonized bound, and summing tails gives the mean bound. Section~\ref{sec:poisson} also gives a bound for nonintegral $n/s$, and Section~\ref{sec:multiplicity} treats repeated collection.
+
+For nondivisible $n/s$, Theorem~\ref{thm:universal} gives a strict $q\hreal(q)$ bound, but does not by itself identify the optimizer. The additional bound $1+q$ does identify it when $n-s\mid n$. Zderzhikov and Shabanov further classify the exact-size laws when $s=2$ or $n-s=2$ \cite[Sections~6--7]{ZderzhikovShabanov}. Replacing either bound by $\lceil q\rceil H_{\lceil q\rceil}$ is false, as Appendix~\ref{app:cover} shows.
 
 The signed perturbations establish finite-amplitude stochastic monotonicity only for their explicit one-parameter families. The full Hessian theorem gives local curvature in all Johnson components, not arbitrary global radial monotonicity. Neither argument here gives a corresponding signed-perturbation theorem for repeated collections or heterogeneous coupon quotas. Corollary~\ref{cor:GY} resolves only the lower-bound conjecture of \cite{GrunbaumYaakobi}; no assertion about that paper's separate upper-bound and hypergraph-inclusion conjectures is needed.
 
@@ -868,6 +873,11 @@ J. Schilling,
 \emph{Results and conjectures on the role of the uniform distribution in the coupon collector's problem with group drawings},
 Information Processing Letters \textbf{169} (2021), article 106112.
 \href{https://doi.org/10.1016/j.ipl.2021.106112}{doi:10.1016/j.ipl.2021.106112}.
+
+\bibitem{ZderzhikovShabanov}
+N. I. Zderzhikov and D. A. Shabanov,
+\emph{Extremal distributions for $(a:b)$-cuts in hypergraphs and the coupon collector's problem with group drawings},
+\href{https://arxiv.org/abs/2611.38970v1}{arXiv:2611.38970v1}, November 28, 2026.
 
 \end{thebibliography}
 \end{document}

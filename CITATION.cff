@@ -5,9 +5,10 @@ authors:
   - family-names: Long
     given-names: Christopher D.
 type: manuscript
-version: 0.1.0
-date-released: 2026-11-17
+version: 0.2.0
+date-released: 2026-12-01
 repository-code: "https://github.com/long-mathematics/optimal-coupon-packages"
+url: "https://hexagonmath.org/2611.00814"
 license: MIT
 keywords:
   - coupon collector

@@ -28,6 +28,10 @@ step remain as self-contained mathematics. None of the main results depends
 on this source. The historical attribution can be revisited after obtaining
 the original passage.
 
-All six references remaining in the manuscript are cited. The PDF build
+All six references in the November 17 manuscript were cited. The PDF build
 checks unresolved citations and cross-references. No priority claim is
 based on the absence of search results.
+
+## December 1 revision
+
+[Hexagon v1](https://hexagonmath.org/2611.00814v1) posed Conjecture 8.1 on November 21. [Zderzhikov and Shabanov v1](https://arxiv.org/abs/2611.38970v1) was submitted on November 28. Their Theorem 5.1 treats fixed-size iid packages, one copy of each coupon and every draw count. Their Theorem 5.4 gives the mean optimum. Theorems 4.1 and 4.3 cover complementary partitions, and Sections 6 and 7 treat missing or drawn pairs. Section 8 of the revision gives the deterministic enlargement that covers the at-most-size formulation.
