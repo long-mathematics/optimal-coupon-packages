@@ -2,7 +2,11 @@
 
 Audit date: 17 November 2026. Author: Christopher D. Long.
 
-## Outcome
+## December 1 revision
+
+Section 8 now gives the one-copy fixed-draw comparison as a corollary of Zderzhikov and Shabanov, Theorem 5.1. A deterministic enlargement of each package preserves independence and contains the original union after every draw. The case of one block is immediate. The source and published dates are recorded in the citation audit.
+
+## November 17 outcome
 
 No gap was identified in the manuscript's analytic and combinatorial proof
 chains. The principal theorems were checked from their hypotheses through
@@ -63,7 +67,7 @@ independent refereeing or proof-assistant certification.
    order, arbitrary radial monotonicity, and variance minimization are not
    claimed.
 
-## Changes in this revision
+## Changes in the November 17 revision
 
 The core theorem statements and proof chains are retained. The manuscript
 date, repository paths, and reproducibility appendix are updated. A new

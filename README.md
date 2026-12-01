@@ -42,14 +42,7 @@ Berend and Sher already proved Schilling's expectation conjecture in
 ([arXiv version](https://arxiv.org/abs/2509.17201)). The present manuscript
 gives an alternative proof and a strict stochastic strengthening.
 
-**The general fixed-draw partition comparison remains open.** The
-Poissonized comparison does not imply a coefficientwise discrete comparison.
-The manuscript proves the earliest feasible draw count for every integral
-`q` and recovers the known `q=2` theorem. Separate later working notes on
-additional fixed-draw cases are outside this audited release.
-
-Adaptive sampling, heterogeneous quotas, and a full classification of
-nondivisible optimizers are also outside the proved scope.
+The [November 21 Hexagon version](https://hexagonmath.org/2611.00814v1) posed the one-copy fixed-draw partition comparison as Conjecture 8.1. On November 28, Zderzhikov and Shabanov proved it for every draw count and packages of size exactly `s`. Section 8 extends their comparison to packages of size at most `s` by enlarging each draw. The repeated-collection theorem in Section 4 concerns Poissonized time and mean completion time. [Theorem 5.1 of Zderzhikov and Shabanov](https://arxiv.org/html/2611.38970v1#S5.Thmtheorem1)
 
 ## Reproduce
 
