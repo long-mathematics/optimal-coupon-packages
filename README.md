@@ -71,3 +71,5 @@ requests. The compiled PDF is committed for direct download.
 
 Use [CITATION.cff](CITATION.cff) for the manuscript's citation metadata.
 The manuscript and verification code are released under the [MIT license](LICENSE).
+
+[Historical sparse-support, seven-type and uncrossing results](research/fixed-draw-history/)

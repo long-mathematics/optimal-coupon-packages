@@ -1,0 +1,213 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\1}{\mathbf 1}
+\title{A sharp bounded-progress comparison for balanced coupon packages on $3s$ coupons}
+\author{Christopher D. Long}
+\date{12 November 2026 --- working proof note}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let an iid package law on $3s$ coupons have package size at most $s$ and individual coupon inclusion probabilities $1/3$. We prove the fixed-draw partition comparison at every horizon, without a support restriction. Equality at any horizon $m\ge3$ holds only for the uniform law on three disjoint $s$-sets. A quantitative bound penalizes partial overlap between two independent packages. The proof is entirely discrete: after the first package, normalized missing mass is at most two, each draw reduces it by at most one, and its conditional expectation contracts by $2/3$. A sharp potential-function lemma handles all processes with these properties, including history-dependent processes. The unrestricted unequal-marginal Chang--Fang strengthening is not established here. We also give an exact example showing that equalizing coupon marginals on a fixed support need not improve a fixed-draw CDF.
+\end{abstract}
+
+\section{Model, scope, and main theorem}
+Let $V$ have $3s$ elements, $s\ge1$, and let $S_1,S_2,\ldots$ be iid with law $\mu$ on subsets of $V$ of size at most $s$. Put
+\[
+ T_\mu=\inf\{m\ge0:S_1\cup\cdots\cup S_m=V\},\qquad
+ F_m(\mu)=\PP(T_\mu\le m).
+\]
+The law is \emph{balanced} if $\PP(i\in S_1)=1/3$ for every $i\in V$. This does not require equal probabilities for package types. Balance implies $|S_1|=s$ almost surely, because $\E|S_1|=\sum_i\PP(i\in S_1)=s$ and $|S_1|\le s$.
+Define
+\[
+ C_3(0)=0,\qquad C_3(m)=1-3(2/3)^m+3(1/3)^m\quad(m\ge1).
+\]
+This is the CDF of the time to see all three equally likely categories.
+For independent $A,B\sim\mu$, define the overlap defect
+\[
+ \mathcal D(\mu)=\E\left[\min\left\{\frac{|A\cap B|}{s},\,1-\frac{|A\cap B|}{s}\right\}\right].
+\]
+\begin{theorem}\label{thm:main}
+Every balanced package law satisfies $F_m(\mu)\le C_3(m)$ for every integer $m\ge0$. More precisely, for every $m\ge3$,
+\begin{equation}\label{eq:quant}
+ C_3(m)-F_m(\mu)\ge 3^{2-m}\mathcal D(\mu).
+\end{equation}
+Equality $F_m(\mu)=C_3(m)$ at any fixed $m\ge3$ holds if and only if $\mu$ is uniform on the three blocks of a partition of $V$ into $s$-sets.
+\end{theorem}
+
+Fang and Chang established the unrestricted half-universe fixed-draw comparison~\cite{FangChang}. Our earlier working notes establish the support-$\le q+3$ comparison for $n=qs$, and the unrestricted $(n,s)=(6,2)$ case~\cite{Sparse,Six}. Theorem~\ref{thm:main} instead allows arbitrary $s$ and unrestricted support under balance. No claim of independent literature priority or independent refereeing is made here.
+
+\section{The bounded-progress lemma}
+Write $a=2/3$ and $b=1/3$. For $x\in[0,2]$, set $h_0(x)=\1_{\{x=0\}}$, and, for $t\ge1$, set
+\begin{equation}\label{eq:h}
+ h_t(x)=
+ \begin{cases}
+ 1,&x=0,\\
+ 1-a^t,&0<x\le1,\\
+ 1-xa^t+(x-1)b^t,&1<x\le2.
+ \end{cases}
+\end{equation}
+The two positive-state formulas agree at $x=1$.
+
+\begin{lemma}[One-step potential inequality]\label{lem:one}
+Suppose $0\le x\le2$, $\max(0,x-1)\le Y\le x$ almost surely, and $\E Y\ge ax$. Then
+\[
+ \E h_{t-1}(Y)\le h_t(x)\qquad(t\ge1).
+\]
+If $1<x<2$, the following stronger inequality holds:
+\begin{equation}\label{eq:slack}
+ \E h_{t-1}(Y)\le h_t(x)-b^t\min\{x-1,2-x\}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $x=0$ the claim is immediate. If $0<x\le1$, then $Y\le x$ and $\E Y\ge ax$ imply $\PP(Y>0)\ge a$. For $t=1$, this gives $\PP(Y=0)\le b=h_1(x)$. For $t\ge2$,
+\[
+ \E h_{t-1}(Y)=1-a^{t-1}\PP(Y>0)\le1-a^t=h_t(x).
+\]
+Now suppose $1<x\le2$, so that $Y>0$. For $t=1$, $\E h_0(Y)=0$, whereas $h_1(x)=(2-x)/3$; this proves both assertions, including~\eqref{eq:slack}.
+For $t\ge2$, put $D=a^{t-1}-b^{t-1}\ge0$. On $(0,2]$,
+\[
+ h_{t-1}(y)=1-a^{t-1}-D(y-1)_+.
+\]
+Convexity of the positive part and the mean assumption give
+\begin{equation}\label{eq:jensen}
+ \E h_{t-1}(Y)\le1-a^{t-1}-D(ax-1)_+.
+\end{equation}
+For $1<x\le3/2$, the difference between $h_t(x)$ and the right side is
+\[
+ a^{t-1}(1-ax)+(x-1)b^t\ge (x-1)b^t.
+\]
+For $3/2\le x\le2$, that difference is exactly
+\[
+ (2-x)b^t.
+\]
+These expressions are nonnegative, and imply~\eqref{eq:slack}.
+\end{proof}
+
+\begin{theorem}[Sharp two-level bounded-progress comparison]\label{thm:process}
+Let $(X_k,\mathcal F_k)_{k\ge0}$ be adapted, take values in $[0,2]$, and satisfy
+\[
+ \max(0,X_k-1)\le X_{k+1}\le X_k,
+ \qquad \E[X_{k+1}\mid\mathcal F_k]\ge\frac23X_k.
+\]
+Then, conditionally on $\mathcal F_0$,
+\[
+ \PP(X_t=0\mid\mathcal F_0)\le h_t(X_0).
+\]
+In particular, when $X_0=2$,
+\begin{equation}\label{eq:process}
+ \PP(X_t=0)\le1-2(2/3)^t+(1/3)^t\qquad(t\ge0).
+\end{equation}
+The bound from $X_0=2$ is sharp at every horizon.
+\end{theorem}
+\begin{proof}
+Iterate Lemma~\ref{lem:one} conditionally, starting with the terminal payoff $h_0(X_t)=\1_{\{X_t=0\}}$. Sharpness is attained by the chain which moves from $2$ to $1$ with probability $2/3$, stays at $2$ otherwise, moves from $1$ to $0$ with probability $1/3$, and stays at $1$ otherwise. State $0$ is absorbing. Its CDF is the right side of~\eqref{eq:process}, equivalently the probability of seeing two designated labels in $t$ independent draws from three equally likely labels.
+\end{proof}
+
+\begin{remark}
+The same argument works with $a=1-p$ and $b=1-2p$ for $0<p\le1/2$. Replace the mean condition by $\E[X_{k+1}\mid\mathcal F_k]\ge(1-p)X_k$. The bound from $2$ becomes $1-2(1-p)^t+(1-2p)^t$. In the second case of the calculation above, the slack becomes $p(2-x)(1-2p)^{t-1}$. Only $p=1/3$ is needed in this note.
+\end{remark}
+
+\section{Application, overlap defect, and rigidity}
+Let $R_k=V\setminus(S_1\cup\cdots\cup S_k)$ and put $Z_k=|R_k|/s$. After the first draw, $Z_1=2$. Moreover,
+\[
+ \max(0,Z_k-1)\le Z_{k+1}\le Z_k.
+\]
+Under balance and independence,
+\begin{equation}\label{eq:drift}
+ \E[Z_{k+1}\mid S_1,\ldots,S_k]
+ =\frac1s\sum_{i\in R_k}\PP(i\notin S_{k+1})
+ =\frac23Z_k.
+\end{equation}
+Theorem~\ref{thm:process} applied after the first draw yields
+\[
+ F_m(\mu)\le h_{m-1}(2)=C_3(m)\qquad(m\ge1).
+\]
+The case $m=0$ is immediate.
+
+For the quantitative bound fix $m\ge3$ and put $t=m-2\ge1$. After the first two draws, with $J=|S_1\cap S_2|$,
+\[
+ Z_2=1+J/s\in[1,2].
+\]
+Using the sharpened one-step inequality at $Z_2$, followed by the remaining potential iterations, gives
+\[
+ \PP(T_\mu\le m\mid S_1,S_2)
+ \le h_t(Z_2)-b^t\min\{J/s,1-J/s\}.
+\]
+This also holds at $Z_2=1,2$ because the subtracted term is then zero. Equation~\eqref{eq:drift} implies $\E Z_2=4/3$. Since $h_t$ is affine on $[1,2]$,
+\[
+ \E h_t(Z_2)=h_t(4/3)
+ =1-\frac43a^{m-2}+\frac13b^{m-2}=C_3(m).
+\]
+Taking expectations proves~\eqref{eq:quant}.
+
+If equality holds in the main CDF inequality, then $\mathcal D(\mu)=0$. Every two supported packages consequently have intersection size $0$ or $s$. Since all have size $s$, distinct supported packages are disjoint. Balance ensures that the support covers $V$, so it comprises exactly three $s$-sets, each of probability $1/3$. Conversely, this partition law attains $C_3$.
+
+\begin{corollary}[Conditionally balanced, history-dependent packages]
+The CDF bound remains valid when the packages are not independent, provided
+\[
+ |S_{k+1}|\le s,\qquad
+ \PP(i\in S_{k+1}\mid S_1,\ldots,S_k)=\frac13
+\]
+for every coupon and every step, almost surely. The overlap bound remains valid with the actual joint law of $(S_1,S_2)$ in place of two independent draws. The iid equality classification is not asserted for this larger adapted class.
+\end{corollary}
+\begin{proof}
+The conditional assumptions force full package size and imply~\eqref{eq:drift} verbatim. No other independence is used in the potential proof.
+\end{proof}
+
+\section{Mandatory packages and the remaining unequal-marginal case}
+Suppose a coupon is private to a supported package $A$. Completion requires at least one draw of $A$. After enlarging to exact-size packages, write $a=\mu(A)$ and let $\nu$ be the conditional law of $S\setminus A$ given $S\ne A$, on the remaining $2s$ coupons. When completion is possible, $0<a<1$, and
+\[
+ F_m(\mu)=\sum_{k=1}^m\binom mk a^k(1-a)^{m-k}F_{m-k}(\nu).
+\]
+Deleting overlaps with $A$ preserves completion pathwise, and enlarging the other packages within $V\setminus A$ can only help. Fang--Chang's half-universe theorem bounds the residual CDF by the uniform two-category CDF. The resulting bound is the ordinary three-category CDF with probabilities $(a,(1-a)/2,(1-a)/2)$, which is at most $C_3(m)$. This is the private-package peeling argument of~\cite{Sparse}; it does not require balance.
+
+For an arbitrary exact-size law, with $p_i=\PP(i\in S)$, the conditional drift is instead
+\[
+ \E[Z_{k+1}\mid R_k]
+ =Z_k-\frac1s\sum_{i\in R_k}p_i.
+\]
+The required lower bound $(2/3)Z_k$ is therefore unavailable whenever the missing set has average inclusion probability above $1/3$. This happens even for nonuniform partition laws. One cannot silently substitute an unconditional marginal average for this conditional quantity.
+
+\subsection{Fixed-support marginal balancing need not improve the CDF}
+On six coupons, let $\{1,2\}$ have probability $a$ and assign probability $(1-a)/6$ to each of the six pairs on $\{3,4,5,6\}$. The law is balanced exactly at $a=1/3$. A direct conditioning on the number of occurrences of $\{1,2\}$ gives
+\[
+ F_4(a)=a^2(1-a)^2+\frac{19}{9}a(1-a)^3
+ =\frac{a(1-a)^2(19-10a)}9.
+\]
+Here two uniform pair draws on four coupons cover all four with probability $1/6$, while three do so with probability $19/36$. In particular,
+\[
+ F_4(1/3)=\frac{188}{729},\qquad
+ F_4(3/10)=\frac{98}{375},\qquad
+ \frac{98}{375}-\frac{188}{729}=\frac{314}{91125}>0.
+\]
+Thus balancing on this fixed support decreases the CDF. This is not a counterexample to Chang--Fang: both values are below $C_3(4)=4/9$, and the law has a mandatory package. It rules out a naive fixed-support equalization step as a way of extending the balanced theorem.
+
+\subsection{A stronger recurrence that is false}
+Writing $f_m=\PP(T>m)$, the recurrence $f_{m+1}\ge(2/3)f_m+(1/3)^m$ would imply the target comparison. It is stronger than the conjecture and is false. In the preceding family take $a=8/25$ (the other six masses are $17/150$). Exact inclusion--exclusion or the independent union-state recurrence gives
+\[
+ f_{14}-\frac23f_{13}-\left(\frac13\right)^{13}
+ =-\frac{15106118870994373884389}{3040929794311523437500000000}<0.
+\]
+The companion script verifies this identity exactly and verifies that the Chang--Fang CDF bound still holds for this law at all tested horizons.
+
+\section{Status and independent finite checks}
+The argument proves the full fixed-draw comparison for every balanced law on $3s$ coupons, with arbitrary support, and for a larger class of processes satisfying the stated conditional drift condition. Together with the earlier private-coupon and six-type results, an unresolved competitor must have unequal coupon marginals, no private coupon, and at least seven positive-probability package types. The unrestricted $(6,2)$ theorem further removes that parameter pair. No proof or counterexample for the entire unequal-marginal $n=3s$ conjecture is asserted here.
+
+The standard-library-only script \texttt{verify\_balanced\_three\_block.py} performs exact rational/integer calculations. Its recorded run checks 6,174 two-point instances of the potential inequality, 507 CDF comparisons for 39 balanced laws, 390 overlap-defect bounds, and 340 strict inequalities. The laws include complete uniform families, cyclic mixtures, mixtures of partition laws, two triangles, and affine-plane lines. It also checks the two explicit failed shortcuts above. These are finite consistency checks; the universal theorem is proved by the conditional potential argument, not by the computations.
+
+\begin{thebibliography}{9}
+\bibitem{FangChang} C. Fang and E.-C. Chang, \emph{Optimal strategy of coupon subset collection when each package contains half of the coupons}, Information Processing Letters \textbf{114} (2014), no.~12, 703--705. DOI: 10.1016/j.ipl.2014.06.012.
+\bibitem{Sparse} C. D. Long, \emph{Sparse-support fixed-draw comparison for coupon packages}, internal working note, 12 November 2026.
+\bibitem{Six} C. D. Long, \emph{Global signed curvature and a new fixed-draw case of the Chang--Fang comparison}, internal working proof note, 12 November 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,13 @@
+{
+  "random_laws": 480,
+  "random_laws_not_covering_universe": 435,
+  "random_laws_strict_at_all_tested_feasible_horizons": 480,
+  "exact_random_cdf_comparisons": 6320,
+  "guaranteed_covering_random_laws": 360,
+  "guaranteed_covering_exact_cdf_checks": 5460,
+  "guaranteed_covering_laws_strict_at_all_tested_feasible_horizons": 360,
+  "two_triangle_formula_checks": 51,
+  "positive_gap_recurrence_checks": 99,
+  "partition_attainment_checks": 420,
+  "status": "all exact checks passed"
+}

@@ -1,0 +1,17 @@
+{
+  "status": "All exact checks passed; finite verification is not the proof.",
+  "potential_extreme_point_checks": 6174,
+  "balanced_laws_checked": 39,
+  "cdf_comparisons": 507,
+  "quantitative_overlap_comparisons": 390,
+  "strict_comparisons": 340,
+  "fixed_support_balancing_counterexample": {
+    "balanced_F4": "188/729",
+    "unbalanced_F4": "98/375",
+    "improvement": "314/91125"
+  },
+  "false_stronger_recurrence": {
+    "k": 13,
+    "exact_gap": "-15106118870994373884389/3040929794311523437500000000"
+  }
+}
