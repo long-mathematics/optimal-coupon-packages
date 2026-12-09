@@ -1,0 +1,170 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathcal F}
+\title{Global signed curvature and a new fixed-draw case of the Chang--Fang comparison}
+\author{Christopher D. Long}
+\date{12 November 2026 --- working proof note}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove an alternating-sign, global curvature theorem for fixed-draw coupon-coverage probabilities along signed Boolean boxes of package probabilities. The result holds about every admissible package law, not just the uniform law. Using four-cycle eliminations, a seven-edge graph classification, and the previously established sparse-support comparison, we establish the full fixed-draw partition comparison for six coupons drawn in pairs, including equality rigidity. This is a new special case, not a proof of the unrestricted conjecture for arbitrary $n=qs$.
+\end{abstract}
+\section{The model and conclusions}
+For a law $\mu$ on subsets of $[n]$ of size at most $s$, let $S_1,S_2,\ldots$ be independent with law $\mu$, and put
+\[
+T_\mu=\min\{m\ge0: S_1\cup\cdots\cup S_m=[n]\},\qquad F_m(\mu)=\PP(T_\mu\le m).
+\]
+Write $C_q(m)=q!\,{m\brace q}/q^m$ for $m\ge0$.
+
+\begin{theorem}[Six coupons drawn in pairs]\label{thm:main}
+If $n=6$ and $s=2$, every iid package law supported on sets of size at most two satisfies
+\[
+ F_m(\mu)\le C_3(m)\qquad(m\ge0).
+\]
+For each $m\ge3$, equality holds if and only if $\mu$ is the uniform distribution on a partition of $[6]$ into three pairs.
+\end{theorem}
+The expected-time optimizer for $(n,s)=(6,2)$ was already identified by Caron, Hlynka and McDonald (as recorded by Fang and Chang). Our concern here is the stronger fixed-draw stochastic comparison and an independent proof method; historical priority for this stronger form should be checked separately.\cite{Caron,FangChang}
+
+We use the following established special case of the sparse-support theorem (Long, \emph{Sparse-support fixed-draw comparison for coupon packages}, working note, 12 November 2026):
+\begin{lemma}[Previously established six-type comparison]\label{lem:sparse}
+For $n=6,s=2$, any package law with at most six positive-probability package types satisfies $F_m(\mu)\le C_3(m)$ for all $m$. At $m\ge3$ equality is attained only by the uniform partition law.
+\end{lemma}
+The cited sparse-support theorem holds more generally when $n=qs$ and the number of positive-probability package types is at most $q+3$; its proof uses private-coupon peeling and the two-triangle analysis. Our new contribution is the removal of the support restriction in the first unhandled graph case.
+
+\section{A universal signed-box curvature identity}
+Take a common set $H$ of $s-d$ coupons, disjoint pairs $(a_j,b_j)$ for $1\le j\le d$, and packages
+\[
+ A_\varepsilon=H\cup\{c_{j,\varepsilon_j}:1\le j\le d\},\quad
+ c_{j,0}=a_j,\ c_{j,1}=b_j,\quad \varepsilon\in\{0,1\}^d.
+\]
+Let the signed direction $v$ have $v(A_\varepsilon)=(-1)^{\sum_j\varepsilon_j}$ and vanish elsewhere. Then $\sum_Av(A)=0$. For a set $U\subseteq[n]$ put
+\[
+ R_j(U)=|\{a_j,b_j\}\setminus U|,\qquad
+ \Omega=[n]\setminus\bigl(H\cup\{a_j,b_j:1\le j\le d\}\bigr).
+\]
+\begin{theorem}[Global signed-box curvature]\label{thm:curv}
+For every admissible law $\mu$, every $m\ge2$, and every feasible point $\mu+t v$ in the package-probability simplex,
+\[
+ \frac{d^2}{dt^2} F_m(\mu+t v)
+ =(-1)^d m(m-1)\E_{\mu+t v}\left[
+  \mathbf 1_{\{\Omega\subseteq U_{m-2}\}}
+  \prod_{j=1}^d R_j(U_{m-2})
+ \right],
+\tag{2.1}
+\]
+where $U_{m-2}$ denotes the union of $m-2$ independently drawn packages (and $U_0=\varnothing$). Thus $F_m$ is convex along every even-order signed box and concave along every odd-order signed box, globally throughout its feasible line segment.
+\end{theorem}
+\begin{proof}
+The second derivative is $m(m-1)$ times
+\[
+\E\left[\sum_{\varepsilon,\eta\in\{0,1\}^d}
+ (-1)^{|\varepsilon|+|\eta|}
+\mathbf1_{\{U_{m-2}\cup A_\varepsilon\cup A_\eta=[n]\}}\right].
+\]
+Fix $U=U_{m-2}$. If any coupon in $\Omega$ is missing from $U$, this inner sum is zero. Otherwise, coverage factors across the $d$ disjoint two-coupon pairs. In a single pair, if $r=0,1,2$ elements are absent from $U$, the signed sum over two choices is respectively $0,-1,-2$, i.e. $-r$. Multiplying the $d$ factors proves (2.1).
+\end{proof}
+\begin{corollary}[Four-cycle elimination]\label{cor:c4}
+For exact-size two-coupon laws, $F_m$ is convex along the alternating edge-weight perturbation on every four-cycle. Consequently, among laws maximizing $F_m$ there is one of minimal support whose support graph contains no four-cycle.
+\end{corollary}
+\begin{proof}
+A four-cycle is the $d=2,H=\varnothing$ signed box. If all four edge masses are positive, move along the feasible signed line to an endpoint. Convexity ensures that one endpoint has at least the original $F_m$ value and strictly fewer positive edges. A minimum-support maximizer therefore cannot contain the four-cycle.
+\end{proof}
+
+\section{The last seven-edge configurations}
+In this section a package $\{u,v\}$ is identified with the edge $uv$ of a simple graph on six coupon vertices.
+\begin{lemma}\label{lem:ex}
+A simple graph on six vertices with no $4$-cycle has at most seven edges.
+\end{lemma}
+\begin{proof}
+If it had eight edges, some vertex $x$ would have degree $d\ge3$. Let $Y=N(x)$ and $Z=V\setminus(Y\cup\{x\})$. The absence of a four-cycle implies that the induced graph on $Y$ has maximum degree one (otherwise $x$ and a vertex of $Y$ have two common neighbors), and that each vertex of $Z$ has at most one neighbor in $Y$ (otherwise it and $x$ have two common neighbors). Thus
+\[
+ |E|\le d+\lfloor d/2\rfloor+(5-d)+\binom{5-d}{2}
+ =5+\lfloor d/2\rfloor+\binom{5-d}{2}\le7
+\]
+for $d=3,4,5$, a contradiction.
+\end{proof}
+\begin{lemma}\label{lem:class}
+If a six-vertex, seven-edge, four-cycle-free graph has minimum degree at least two, it is isomorphic to one of the following:
+\begin{enumerate}
+\item a triangle and a five-cycle sharing an edge (equivalently, a theta graph with internally disjoint path lengths $1,2,4$);
+\item two vertex-disjoint triangles joined by one bridge.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The graph is connected, since two disconnected components of minimum degree two would have to be two triangles and give at most six edges. The degree excess over two sums to $14-12=2$. A degree-five vertex is impossible: its five neighbors induce a matching and hence one neighbor has degree one. A degree-four vertex is also impossible: the sixth vertex, not adjacent to it, would need two neighbors among its four neighbors, creating a four-cycle. Therefore exactly two vertices have degree three; the other four have degree two. The graph is a theta graph or a pair of cycles connected by a path. For a theta graph the three path lengths sum to seven; absence of a four-cycle excludes $(1,3,3)$ and $(2,2,3)$, leaving $(1,2,4)$. For cycles connected by a path, the vertex and edge counts force two triangles joined by one edge.
+\end{proof}
+\begin{lemma}[Independent-coupon reduction]\label{lem:ind}
+Let $n=qs$, and suppose there are $q$ coupons no two of which ever occur together in a supported package. Then $F_m(\mu)\le C_q(m)$ for every $m$.
+\end{lemma}
+\begin{proof}
+Assign each package containing one of those coupons to the category corresponding to that coupon; packages containing none are assigned arbitrarily. Since no package contains two selected coupons, this gives $q$ disjoint categories. Completion of all coupons implies that each category appears at least once. The ordinary categorical fixed-draw comparison, followed by balancing the $q$ probabilities, gives the bound.
+\end{proof}
+
+The theta graph of Lemma~\ref{lem:class} has an independent triple (e.g. $\{2,3,4\}$ for edges $01,02,03,12,14,35,45$), so Lemma~\ref{lem:ind} applies. Its inequality is strict for a full seven-edge support: the three edges $02,03,14$ hit the independent triple but leave coupon $5$ unseen; repeating one of them extends the strictness to any $m\ge3$.
+
+For the two-triangle bridge graph label its vertices $a,b,c,d,e,f$, with edges
+\[
+G=\{ab,ac,bc,ad,de,df,ef\}.
+\]
+Define the integer signed direction
+\[
+ w_{ad}=2,\qquad w_{bc}=w_{ef}=1,\qquad
+ w_{ab}=w_{ac}=w_{de}=w_{df}=-1,
+\tag{3.1}
+\]
+and zero elsewhere. The coefficients sum to zero. For $W\subseteq V$ set
+\[
+Q(W)=\sum_{e,f\in E(G)}w_ew_f\,\mathbf1_{\{W\subseteq e\cup f\}}.
+\tag{3.2}
+\]
+The elementary finite calculation needed below is:
+\begin{align*}
+ |W|\le1 &:\quad Q(W)=0;\\
+ |W|=2 &:\quad Q(W)=1\ \text{for the six triangle edges},\quad
+ Q(\{a,d\})=4,\quad Q=0\ \text{otherwise};\\
+ |W|=3 &:\quad Q(\{a,b,c\})=Q(\{d,e,f\})=2,\\
+ &\qquad Q(\{a,b,d\})=Q(\{a,c,d\})=Q(\{a,d,e\})=Q(\{a,d,f\})=4,\quad Q=0\ \text{otherwise};\\
+ |W|=4,\ V\setminus W\in E(G)&:\quad Q(W)=4\ \text{if }V\setminus W\in\{bc,ef\},\\
+ &\qquad Q(W)=2\ \text{if }V\setminus W=ad,\quad Q(W)=0\ \text{for the other four edges}.
+\end{align*}
+Each identity follows by substituting the seven terms in (3.1) into (3.2); an independent exact-arithmetic verification is included in the companion script.
+
+If $m\ge3$ and $U$ is the union of the other $m-2$ sampled edges, its complement $W=V\setminus U$ has size at most four; if it has size four then $U$ itself is a supported edge. The table shows $Q(W)\ge0$ in every case. Therefore
+\[
+ \frac{d^2}{dt^2}F_m(\mu+t w)=m(m-1)\E_{\mu+t w}[Q(V\setminus U_{m-2})]\ge0
+\tag{3.3}
+\]
+for every law supported on $G$ and every feasible $t$. Moreover, if all seven weights are positive, taking all $m-2$ other draws equal to $bc$ gives $Q(V\setminus\{b,c\})=4$, so (3.3) is strictly positive at every interior point. Moving toward an endpoint strictly improves $F_m$ while eliminating a positive edge.
+
+\section{Proof of the six-coupon theorem}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Deterministically enlarge packages of size below two to two-element packages, preserving iid draws. This cannot decrease completion probability and can only merge support types, so it suffices first to prove the bound for exact-size pairs.
+
+The claim is trivial for $m<3$. For $m\ge3$, choose a maximizer of $F_m$ having minimal support. By Corollary~\ref{cor:c4}, its support graph is four-cycle-free, hence has at most seven edges by Lemma~\ref{lem:ex}. If it has at most six, Lemma~\ref{lem:sparse} applies. If it has seven but a vertex of degree one, then that coupon is private to one package, and the private-package peeling argument reduces the bound to the $q=2$ comparison. Otherwise Lemma~\ref{lem:class} gives precisely two graphs. The theta case is handled by Lemma~\ref{lem:ind}; the two-triangle bridge case contradicts minimal support of the maximizer by the strictly convex direction (3.3). Therefore the maximum equals $C_3(m)$, attained by the uniform perfect matching.
+
+For equality rigidity in the exact-size class, argue by induction on the support size. Supports of size at most six are handled by Lemma~\ref{lem:sparse}. Suppose an equality law contains a four-cycle. Convexity of the associated signed direction, together with global optimality, forces the function to be constant along the entire feasible segment and each endpoint to be another equality law with smaller support. By induction, such an endpoint is a uniform perfect matching. Its third matching edge joins the two vertices outside the four-cycle and its mass was unchanged by the perturbation, so that outside edge had positive mass along the whole segment. Taking the other $m-2$ draws all equal to this outside edge gives strictly positive four-cycle curvature (Theorem~\ref{thm:curv}, with both pair counts equal to two), contradicting constancy. Thus an equality law has no four-cycle.
+
+It consequently has at most seven positive edges. A private coupon reduces equality by the peeling rigidity argument to a uniform three-edge matching; and every full seven-edge graph of minimum degree at least two is strictly suboptimal, by the displayed theta witness or the strict two-triangle bridge curvature. Hence only the uniform perfect matching is an equality law.
+
+Finally, if an original law with smaller packages attained equality, its deterministically enlarged law would be a uniform matching. Every smaller package is then a proper subset of a matching edge; drawing that smaller package once and one package from each other matching edge produces positive probability of finishing in the enlarged process while leaving one coupon absent in the original. Repetitions extend the witness to each $m\ge3$. Thus equality in the at-most-size class is also rigid.
+\end{proof}
+
+\section{Status and next target}
+The proof settles $q=3,s=2$ for every draw count, but not $q=3,s\ge3$ or $q\ge4$. For $q=3,s\ge3$, the sparse-support theorem handles at most six types; seven-type support is the first general unresolved configuration. Global signed-box curvature supplies a systematic compression tool for investigating these remaining cases, but alone does not imply complete compression to partition laws.
+
+\begin{thebibliography}{9}
+\bibitem{Caron} R. J. Caron, M. Hlynka and J. F. McDonald, \emph{On the best case performance of hit and run methods for detecting necessary constraints}, Mathematical Programming \textbf{54} (1992), 233--249. DOI: 10.1007/BF01586052.
+\bibitem{FangChang} C. Fang and E.-C. Chang, \emph{Optimal strategy of coupon subset collection when each package contains half of the coupons}, Information Processing Letters \textbf{114} (2014), 703--705. DOI: 10.1016/j.ipl.2014.06.012.
+\bibitem{BerendSher} D. Berend and T. Sher, \emph{On a conjecture on uniform group drawings in the coupon collector problem}, Stochastic Models (published online 27 May 2026). DOI: 10.1080/15326349.2026.2671340.
+\bibitem{LongSparse} C. D. Long, \emph{Sparse-support fixed-draw comparison for coupon packages}, working research note, 12 November 2026.
+\end{thebibliography}
+\end{document}
