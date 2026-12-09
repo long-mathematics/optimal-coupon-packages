@@ -73,3 +73,5 @@ Use [CITATION.cff](CITATION.cff) for the manuscript's citation metadata.
 The manuscript and verification code are released under the [MIT license](LICENSE).
 
 [Historical sparse-support, seven-type and uncrossing results](research/fixed-draw-history/)
+
+[November research source archives and their verification commands](archive/2026-11-originals/).
